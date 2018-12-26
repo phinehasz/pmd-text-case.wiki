@@ -98,31 +98,6 @@ public class TextLanguageModule extends BaseLanguageModule {
 }
 ```
 ```
-public class TextParser extends AbstractParser {
-
-	public TextParser(ParserOptions parserOptions) {
-		super(parserOptions);
-	}
-
-	@Override
-	public TokenManager createTokenManager(Reader source) {
-		return null;
-	}
-
-	public boolean canParse() {
-		return true;
-	}
-
-	public Node parse(String fileName, Reader source) throws ParseException {
-		return new net.sourceforge.pmd.lang.text.ast.TextParser((ParserOptions) parserOptions).parse(source);
-	}
-
-	public Map<Integer, String> getSuppressMap() {
-		return new HashMap<>();
-	}
-}
-```
-```
 public class AbstractTextRule extends AbstractRule implements ImmutableLanguage {
 
 	public AbstractTextRule() {
