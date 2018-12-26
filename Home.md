@@ -122,3 +122,36 @@ public class TextParser extends AbstractParser {
 	}
 }
 ```
+```
+public class AbstractTextRule extends AbstractRule implements ImmutableLanguage {
+
+	public AbstractTextRule() {
+		super.setLanguage(LanguageRegistry.getLanguage(TextLanguageModule.NAME));
+	}
+
+	protected AbstractTextRule(Language language) {
+		super.setLanguage(language);
+	}
+
+	public void apply(List<? extends Node> nodes, RuleContext ctx) {
+		visitAll(nodes, ctx);
+	}
+
+	protected void visitAll(List<? extends Node> nodes, RuleContext ctx) {
+		 for(Object element : nodes) {
+			TextNode node = (TextNode) element;
+			List<String> fileStrings = node.fileStrings;
+			visit(fileStrings, ctx);
+		}
+	}
+
+	protected void visit(List<String> fileStrings, RuleContext ctx) {
+		int i=1;
+		for (String fileString : fileStrings) {
+			visitLine(ctx,fileString,i++);
+		}
+	}
+
+	protected void visitLine(RuleContext ctx,String line,int lineNumber) {}
+}
+```
